@@ -30,7 +30,7 @@ export default function Topbar({ onMenu }) {
           <h4><strong>{title}</strong></h4>
       </div>
       <div className="topbar__right">
-        <span className="bell"><Bell size={22} /><i /></span>
+        {/* <span className="bell"><Bell size={22} /><i /></span> */}
         <div className="profile" ref={ref}>
           <button className="profile__btn" onClick={() => setOpen((o) => !o)}>
             <span className="profile__avatar">{initials(user?.name)}</span>
