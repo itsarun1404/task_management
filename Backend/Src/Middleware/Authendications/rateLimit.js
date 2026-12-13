@@ -2,7 +2,6 @@
 import { rateLimit } from "express-rate-limit";
 
 // General API Rate Limiter
-
 export const apiRateLimiter = rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
     limit: 100,

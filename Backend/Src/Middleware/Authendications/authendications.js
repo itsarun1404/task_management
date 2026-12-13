@@ -18,10 +18,8 @@ export const authenticate = async (req, res, next) => {
 
         const token = authHeader.split(" ")[1];
 
-        // Verify JWT token
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-        // Fetch authenticated user from PostgreSQL
         const user = await UserTable.findByPk(decoded.userId, {
             attributes: ["id", "name", "email", "role"]
         });
@@ -32,8 +30,6 @@ export const authenticate = async (req, res, next) => {
                 message: "User not found"
             });
         }
-
-        // Attach user to request
         req.user = user;
 
         next();
