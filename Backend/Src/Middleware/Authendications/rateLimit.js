@@ -1,0 +1,27 @@
+
+import { rateLimit } from "express-rate-limit";
+
+// General API Rate Limiter
+
+export const apiRateLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutes
+    limit: 100,
+    standardHeaders: "draft-8",
+    legacyHeaders: false,
+    message: {
+        success: false,
+        message: "Too many requests. Please try again later."
+    }
+});
+
+// Login Rate Limiter
+export const loginRateLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000, //15 minutes
+    limit: 5,
+    standardHeaders: "draft-8",
+    legacyHeaders: false,
+    message: {
+        success: false,
+        message: "Too many login attempts. Please try again after 15 minutes."
+    }
+});
